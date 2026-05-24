@@ -1,6 +1,8 @@
 # Ignore compiled files
 *.docx
 *.pdf
+# …but keep the conference programme bundled with the viewer
+!program-viewer/programme.pdf
 *.aux
 *.log
 *.out
@@ -8,6 +10,9 @@
 
 # Ignore VS Code settings
 .vscode/
+
+# Python cache
+__pycache__/
 
 # Ignore cls file (downloaded automatically)
 IOS-Book-Article.cls
