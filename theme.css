@@ -113,3 +113,6 @@ section.closing h1 { color: var(--tosca-dark); }
 
 /* Small print (refs / contact) */
 .small { font-size: 17px; color: var(--muted); }
+
+/* Centered diagram images */
+section p img { display: block; margin: 0.25em auto; }

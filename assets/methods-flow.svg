@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 300" font-family="Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="ah" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="11" refX="11" refY="5.5" orient="auto">
+      <path d="M0,0 L13,5.5 L0,11 Z" fill="#5C6B73"/>
+    </marker>
+  </defs>
+
+  <!-- Source data container -->
+  <rect x="12" y="30" width="180" height="232" rx="14" fill="#EEF4F4"/>
+  <text x="102" y="54" text-anchor="middle" fill="#5C6B73" font-size="16" font-weight="600">SOURCE DATA</text>
+  <rect x="26" y="66"  width="152" height="38" rx="8" fill="#FFFFFF" stroke="#2E5A75" stroke-width="2"/>
+  <text x="102" y="90"  text-anchor="middle" fill="#2E5A75" font-size="17" font-weight="600">Patients</text>
+  <rect x="26" y="110" width="152" height="38" rx="8" fill="#FFFFFF" stroke="#2E5A75" stroke-width="2"/>
+  <text x="102" y="134" text-anchor="middle" fill="#2E5A75" font-size="17" font-weight="600">Transfusions</text>
+  <rect x="26" y="154" width="152" height="38" rx="8" fill="#FFFFFF" stroke="#2E5A75" stroke-width="2"/>
+  <text x="102" y="178" text-anchor="middle" fill="#2E5A75" font-size="17" font-weight="600">Lab tests</text>
+  <rect x="26" y="198" width="152" height="38" rx="8" fill="#FFFFFF" stroke="#2E5A75" stroke-width="2"/>
+  <text x="102" y="222" text-anchor="middle" fill="#2E5A75" font-size="17" font-weight="600">Procedures</text>
+
+  <!-- Arrows -->
+  <line x1="192" y1="150" x2="210" y2="150" stroke="#5C6B73" stroke-width="2.5" marker-end="url(#ah)"/>
+  <line x1="398" y1="150" x2="448" y2="150" stroke="#5C6B73" stroke-width="2.5" marker-end="url(#ah)"/>
+  <line x1="636" y1="150" x2="686" y2="150" stroke="#5C6B73" stroke-width="2.5" marker-end="url(#ah)"/>
+  <line x1="874" y1="150" x2="924" y2="150" stroke="#5C6B73" stroke-width="2.5" marker-end="url(#ah)"/>
+
+  <!-- Stage 1 : Graph CDW -->
+  <rect x="214" y="90" width="184" height="120" rx="12" fill="#FFFFFF" stroke="#0E8388" stroke-width="3"/>
+  <text x="306" y="143" text-anchor="middle" fill="#0A6063" font-size="21" font-weight="700">Graph CDW</text>
+  <text x="306" y="170" text-anchor="middle" fill="#0A6063" font-size="21" font-weight="700">(PREDIMED)</text>
+
+  <!-- Stage 2 : pipelines -->
+  <rect x="452" y="90" width="184" height="120" rx="12" fill="#FFFFFF" stroke="#0E8388" stroke-width="3"/>
+  <text x="544" y="143" text-anchor="middle" fill="#0A6063" font-size="20" font-weight="700">Talend +</text>
+  <text x="544" y="170" text-anchor="middle" fill="#0A6063" font-size="20" font-weight="700">Python pipelines</text>
+
+  <!-- Stage 3 : indicators -->
+  <rect x="690" y="90" width="184" height="120" rx="12" fill="#FFFFFF" stroke="#0E8388" stroke-width="3"/>
+  <text x="782" y="143" text-anchor="middle" fill="#0A6063" font-size="21" font-weight="700">5 PBM</text>
+  <text x="782" y="170" text-anchor="middle" fill="#0A6063" font-size="21" font-weight="700">indicators</text>
+
+  <!-- Stage 4 : reports -->
+  <rect x="928" y="90" width="180" height="120" rx="12" fill="#FFFFFF" stroke="#0E8388" stroke-width="3"/>
+  <text x="1018" y="143" text-anchor="middle" fill="#0A6063" font-size="19" font-weight="700">Quarterly reports</text>
+  <text x="1018" y="170" text-anchor="middle" fill="#0A6063" font-size="19" font-weight="700">&amp; dashboards</text>
+
+  <!-- Specialties under stage 3 -->
+  <text x="782" y="240" text-anchor="middle" fill="#5C6B73" font-size="17">&#215; 3 specialties</text>
+  <rect x="667" y="252" width="70" height="28" rx="14" fill="#2E5A75"/>
+  <text x="702" y="271" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="600">Ortho</text>
+  <rect x="747" y="252" width="70" height="28" rx="14" fill="#0E8388"/>
+  <text x="782" y="271" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="600">Cardio</text>
+  <rect x="827" y="252" width="70" height="28" rx="14" fill="#5C8A6B"/>
+  <text x="862" y="271" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="600">Gyneco</text>
+</svg>

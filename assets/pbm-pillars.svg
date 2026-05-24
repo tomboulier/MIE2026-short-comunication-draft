@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" font-family="Helvetica Neue, Arial, sans-serif">
+  <!-- Pillar 1 -->
+  <rect x="120" y="20" width="208" height="20" rx="6" fill="#0E8388"/>
+  <rect x="132" y="34" width="184" height="314" rx="12" fill="#F4F6F6" stroke="#0E8388" stroke-width="3"/>
+  <circle cx="224" cy="96" r="28" fill="#0E8388"/>
+  <text x="224" y="107" text-anchor="middle" fill="#FFFFFF" font-size="32" font-weight="700">1</text>
+  <text x="224" y="198" text-anchor="middle" fill="#233038" font-size="22" font-weight="600">Detect &amp; correct</text>
+  <text x="224" y="226" text-anchor="middle" fill="#233038" font-size="22" font-weight="600">preoperative anemia</text>
+
+  <!-- Pillar 2 -->
+  <rect x="396" y="20" width="208" height="20" rx="6" fill="#0E8388"/>
+  <rect x="408" y="34" width="184" height="314" rx="12" fill="#F4F6F6" stroke="#0E8388" stroke-width="3"/>
+  <circle cx="500" cy="96" r="28" fill="#0E8388"/>
+  <text x="500" y="107" text-anchor="middle" fill="#FFFFFF" font-size="32" font-weight="700">2</text>
+  <text x="500" y="198" text-anchor="middle" fill="#233038" font-size="22" font-weight="600">Reduce perioperative</text>
+  <text x="500" y="226" text-anchor="middle" fill="#233038" font-size="22" font-weight="600">blood loss</text>
+
+  <!-- Pillar 3 -->
+  <rect x="672" y="20" width="208" height="20" rx="6" fill="#0E8388"/>
+  <rect x="684" y="34" width="184" height="314" rx="12" fill="#F4F6F6" stroke="#0E8388" stroke-width="3"/>
+  <circle cx="776" cy="96" r="28" fill="#0E8388"/>
+  <text x="776" y="107" text-anchor="middle" fill="#FFFFFF" font-size="32" font-weight="700">3</text>
+  <text x="776" y="198" text-anchor="middle" fill="#233038" font-size="22" font-weight="600">Optimize</text>
+  <text x="776" y="226" text-anchor="middle" fill="#233038" font-size="22" font-weight="600">anemia tolerance</text>
+
+  <!-- Base -->
+  <rect x="84" y="348" width="832" height="28" rx="8" fill="#0A6063"/>
+  <text x="500" y="412" text-anchor="middle" fill="#5C6B73" font-size="21">Evidence-based &amp; multidisciplinary &#8594; fewer transfusions</text>
+</svg>
