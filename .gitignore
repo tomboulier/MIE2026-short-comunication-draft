@@ -1,10 +1,14 @@
 # Ignore compiled files
 *.docx
 *.pdf
+*.pptx
 *.aux
 *.log
 *.out
 *.toc
+
+# Ignore slide preview output
+slides.html
 
 # Ignore VS Code settings
 .vscode/

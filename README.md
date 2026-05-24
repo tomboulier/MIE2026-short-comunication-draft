@@ -6,10 +6,24 @@ This repository contains the Markdown source of the short communication submitte
 
 ```bash
 make          # Show available commands
-make pdf      # Build the PDF
+make pdf      # Build the article PDF
 make clean    # Remove auxiliary files (.aux, .log, .out, .toc)
-make distclean  # Remove all generated files including PDF
+make distclean  # Remove all generated files including PDFs and PPTX
 ```
+
+## Slides
+
+The oral presentation (MIE2026 short communication: 5 slides max, 16:9, 5 min) is written
+in [Marp](https://marp.app) Markdown (`slides.md`) with a custom theme (`theme.css`).
+
+```bash
+make slides       # Build slides.pdf + slides.pptx
+make slides-pdf   # PDF only
+make slides-pptx  # Editable PPTX only (for retouching in PowerPoint)
+```
+
+Requires Node.js (the Marp CLI is run via `npx`) and a Chromium browser for export;
+the editable PPTX additionally requires LibreOffice (`soffice`).
 
 ## Sources
 

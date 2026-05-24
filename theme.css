@@ -1,0 +1,115 @@
+/* @theme tosca */
+/* Minimalist academic theme inspired by a tosca / green-blue / soft-grey palette */
+
+@import 'default';
+
+:root {
+  --tosca: #0E8388;
+  --tosca-dark: #0A6063;
+  --tosca-light: #CDE7E7;
+  --blue: #2E5A75;
+  --green: #5C8A6B;
+  --ink: #233038;
+  --muted: #5C6B73;
+  --paper: #FFFFFF;
+  --soft-grey: #F4F6F6;
+
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-highlight: var(--tosca);
+}
+
+section {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  font-size: 26px;
+  line-height: 1.45;
+  padding: 56px 64px;
+}
+
+/* Headings */
+h1 {
+  color: var(--tosca-dark);
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.4em 0;
+  padding-bottom: 0.18em;
+  border-bottom: 4px solid var(--tosca);
+}
+
+h2 {
+  color: var(--blue);
+  font-size: 30px;
+  font-weight: 600;
+}
+
+h3 {
+  color: var(--muted);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Body */
+strong { color: var(--tosca-dark); }
+
+a { color: var(--tosca); }
+
+ul { margin-top: 0.2em; }
+
+li { margin: 0.28em 0; }
+
+ul > li::marker { color: var(--tosca); }
+
+blockquote {
+  border-left: 4px solid var(--tosca);
+  background: var(--soft-grey);
+  color: var(--ink);
+  margin: 0.6em 0;
+  padding: 0.5em 0.9em;
+  font-style: normal;
+}
+
+/* Pagination */
+section::after {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* Footer */
+footer {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Title slide */
+section.lead {
+  background: linear-gradient(135deg, #0E8388 0%, #0A6063 100%);
+  color: #FFFFFF;
+  justify-content: center;
+  padding: 64px 80px;
+}
+section.lead h1 {
+  color: #FFFFFF;
+  border-bottom: none;
+  font-size: 46px;
+  margin-bottom: 0.5em;
+}
+section.lead h2 {
+  color: var(--tosca-light);
+  font-weight: 600;
+}
+section.lead p,
+section.lead strong { color: #EAF4F4; }
+section.lead a { color: #FFFFFF; }
+section.lead .small { color: #BFE0E0; }
+
+/* Closing slide */
+section.closing {
+  background: var(--soft-grey);
+}
+section.closing h1 { color: var(--tosca-dark); }
+
+/* Small print (refs / contact) */
+.small { font-size: 17px; color: var(--muted); }
