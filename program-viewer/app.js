@@ -1,8 +1,6 @@
 "use strict";
 
 const P = window.PROGRAM;
-const HIGHLIGHT_CODE = "C1";   // session highlighted as "yours"
-const HIGHLIGHT_ID = 471;      // paper highlighted as "yours"
 
 const state = { view: "grid", day: 0, query: "" };
 
@@ -103,14 +101,12 @@ function render() {
   return state.view === "grid" ? renderGrid(P.days[state.day]) : renderList(P.days[state.day]);
 }
 
-function cellInner(cell, opts) {
+function cellInner(cell) {
   const sess = cell.code ? P.sessions[cell.code] : null;
   const kind = kindOf(cell.code, cell.label);
-  const mine = cell.code === HIGHLIGHT_CODE;
-  const cls = ["cell-inner", "k-" + kind, sess ? "clickable" : "", mine ? "mine" : ""].join(" ").trim();
+  const cls = ["cell-inner", "k-" + kind, sess ? "clickable" : ""].join(" ").trim();
   const attr = sess ? ` data-code="${esc(cell.code)}"` : "";
-  const codeHtml = cell.code
-    ? `<div class="cell-code">${esc(cell.code)}${mine ? '<span class="mine-badge">YOU</span>' : ""}</div>` : "";
+  const codeHtml = cell.code ? `<div class="cell-code">${esc(cell.code)}</div>` : "";
   const meta = sess ? `<div class="cell-meta">${sess.items.length} item${sess.items.length > 1 ? "s" : ""}</div>` : "";
   return `<div class="${cls}"${attr}>${codeHtml}<div class="cell-label">${esc(cell.label)}</div>${meta}</div>`;
 }
@@ -152,15 +148,14 @@ function renderList(day) {
       if (!cell) return;
       const sess = cell.code ? P.sessions[cell.code] : null;
       const kind = kindOf(cell.code, cell.label);
-      const mine = cell.code === HIGHLIGHT_CODE;
       const title = sess ? sess.title : cell.label;
       const meta = sess
         ? `${sess.chair ? "Chair: " + esc(sess.chair) + " · " : ""}${sess.items.length} item${sess.items.length > 1 ? "s" : ""}`
         : "";
       cards.push(
-        `<div class="session-card ${sess ? "" : "noclick"} ${mine ? "mine" : ""}"${sess ? ` data-code="${esc(cell.code)}"` : ""}>
+        `<div class="session-card ${sess ? "" : "noclick"}"${sess ? ` data-code="${esc(cell.code)}"` : ""}>
           <div class="sc-top">
-            <span class="sc-code k-${kind}">${esc(cell.code || "•")}${mine ? '<span class="mine-badge">YOU</span>' : ""}</span>
+            <span class="sc-code k-${kind}">${esc(cell.code || "•")}</span>
             <span class="sc-room">${esc(room)}</span>
           </div>
           <div class="sc-title">${esc(title)}</div>
@@ -192,11 +187,10 @@ function renderSearch(q) {
   let h = `<p class="results-summary">${results.length} result${results.length === 1 ? "" : "s"} for “${esc(q)}”</p>`;
   if (!results.length) h += `<p>No matching sessions or presentations. Try another term.</p>`;
   results.slice(0, 400).forEach(({ sess, it }) => {
-    const mine = it && it.id === HIGHLIGHT_ID;
     const titleHtml = it ? highlight(it.title, q) : highlight(sess.title, q);
     const who = it ? highlight(it.presenter, q) : (sess.chair ? "Chair: " + highlight(sess.chair, q) : "");
-    h += `<div class="result-item ${mine ? "mine" : ""}" data-code="${esc(sess.code)}"${it ? ` data-hid="${it.id}"` : ""}>
-      <div class="ri-title">${titleHtml}${mine ? '<span class="mine-badge">YOU</span>' : ""}</div>
+    h += `<div class="result-item" data-code="${esc(sess.code)}"${it ? ` data-hid="${it.id}"` : ""}>
+      <div class="ri-title">${titleHtml}</div>
       <div class="ri-meta">${who ? who + " · " : ""}${it ? esc(it.type) + " · " : ""}
         <strong>${esc(sess.code)}</strong> ${highlight(sess.title, q)} ·
         ${esc(sess.day.split(",")[0])} ${esc(sess.start)}–${esc(sess.end)} · ${esc(sess.room)}</div>
@@ -210,7 +204,7 @@ function openModal(code, highlightId) {
   const s = P.sessions[code];
   if (!s) return;
   const rows = s.items.map((it) => {
-    const mine = it.id === HIGHLIGHT_ID || it.id === highlightId;
+    const mine = it.id === highlightId;
     return `<tr class="${mine ? "mine" : ""}">
       <td class="t-id">${esc(String(it.id))}</td>
       <td class="t-type">${typeTag(it.type)}</td>
@@ -218,7 +212,7 @@ function openModal(code, highlightId) {
       <td>${esc(it.title)}</td></tr>`;
   }).join("");
   $("#modalBody").innerHTML = `
-    <h2>${esc(s.code)} · ${esc(s.title)}${s.code === HIGHLIGHT_CODE ? '<span class="mine-badge">YOU</span>' : ""}</h2>
+    <h2>${esc(s.code)} · ${esc(s.title)}</h2>
     <div class="m-meta">${esc(s.day)} · ${esc(s.start)}–${esc(s.end)} · ${esc(s.room)}</div>
     ${s.chair ? `<div class="m-chair"><strong>Chair:</strong> ${esc(s.chair)}</div>` : ""}
     ${s.items.length
