@@ -1,0 +1,58 @@
+name: Build Slides
+
+on:
+  push:
+    branches:
+      - claude/presentation-slides-f8Ktg
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-slides:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install LibreOffice (for editable PPTX)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-impress
+
+      - name: Build slides
+        env:
+          CHROME_NO_SANDBOX: "true"
+        run: |
+          export CHROME_PATH="$(which google-chrome || which chromium-browser || true)"
+          MARP="npx --yes @marp-team/marp-cli@latest"
+          $MARP slides.md --theme-set theme.css --pdf --allow-local-files -o slides.pdf
+          $MARP slides.md --theme-set theme.css --pptx --pptx-editable --allow-local-files -o slides.pptx || echo "PPTX export failed (non-fatal)"
+
+      - name: Get current date
+        id: date
+        run: echo "date=$(date +'%Y-%m-%d-%H%M%S')" >> $GITHUB_OUTPUT
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: slides-${{ steps.date.outputs.date }}
+          name: Slides ${{ steps.date.outputs.date }}
+          body: |
+            🖥️ **MIE2026 presentation slides** (short communication)
+
+            Built from commit ${{ github.sha }} on branch `${{ github.ref_name }}`.
+            Open `slides.pdf` to preview the rendering; `slides.pptx` is editable in PowerPoint.
+          files: |
+            slides.pdf
+            slides.pptx
+          fail_on_unmatched_files: false
+          draft: false
+          prerelease: false
